@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: react-container
-          image: faheem403/react-app:latest   # Jenkins will overwrite this
+          image: faheem403/final-react-app:latest   # Jenkins will overwrite this
           ports:
             - containerPort: 80
 
