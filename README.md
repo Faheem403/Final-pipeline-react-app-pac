@@ -1,70 +1,125 @@
-# Getting Started with Create React App
+# Sniffer Learning Academy React App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A responsive React landing page for Sniffer Learning Academy. It introduces the academy and displays its available live and recorded course options.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- Academy welcome header and introductory message
+- Course overview section
+- Course categories for AI Engineering, DevOps, Java Spring Boot, and Udemy recordings
+- Direct link to the Sniffer IT Learning website
+- Responsive styling for desktop and mobile screens
+- Dockerized production build served by Nginx
+- Kubernetes deployment and LoadBalancer service configuration
 
-### `npm start`
+## Courses Displayed
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- AI Engineering
+- DevOps with AWS
+- Java Spring Boot with AWS
+- Udemy Recorded Courses
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Technologies
 
-### `npm test`
+- React 19
+- React DOM
+- Create React App / `react-scripts`
+- Testing Library and Jest
+- Nginx
+- Docker
+- Kubernetes
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Getting Started
 
-### `npm run build`
+### Prerequisites
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Node.js 18 or later
+- npm
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Install Dependencies
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm install
+```
 
-### `npm run eject`
+### Start the Development Server
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+npm start
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Open [http://localhost:3000](http://localhost:3000) in a browser.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Run Tests
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+npm test
+```
 
-## Learn More
+To run tests once in CI mode:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+npm test -- --watchAll=false
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Create a Production Build
 
-### Code Splitting
+```bash
+npm run build
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+The production files are generated in the `build` directory.
 
-### Analyzing the Bundle Size
+## Docker
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Build the application image:
 
-### Making a Progressive Web App
+```bash
+docker build -t sniffer-react-app .
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+Run the container:
 
-### Advanced Configuration
+```bash
+docker run --rm -p 8080:80 sniffer-react-app
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Open [http://localhost:8080](http://localhost:8080).
 
-### Deployment
+The Docker build uses a Node.js build stage and an Nginx runtime stage.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## Kubernetes
 
-### `npm run build` fails to minify
+Deploy the application and expose it through a LoadBalancer service:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```bash
+kubectl apply -f react-app.yaml
+```
+
+Check the deployment and service:
+
+```bash
+kubectl get deployments
+kubectl get services
+```
+
+The Kubernetes configuration creates two application replicas on port 80.
+
+## Project Structure
+
+```text
+public/          Static public assets
+src/
+  App.js         Main academy landing page
+  App.css        Academy page styles
+  App.test.js    React component test
+  index.js       React application entry point
+  index.css      Global styles
+Dockerfile       Multi-stage Docker build
+react-app.yaml   Kubernetes deployment and service
+package.json     npm dependencies and scripts
+```
+
+## External Website
+
+Visit [Sniffer IT Learning](https://snifferitlearning.com).
